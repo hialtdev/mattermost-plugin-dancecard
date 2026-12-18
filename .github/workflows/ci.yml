@@ -1,0 +1,88 @@
+name: CI
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions: {}
+
+env:
+  GOMAXPROCS: "3"
+  GOFLAGS: "-p=3"
+
+jobs:
+  quality:
+    name: Quality gates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: dancecard_test
+          POSTGRES_PASSWORD: dancecard-test-only
+          POSTGRES_DB: dancecard_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 30
+    env:
+      DANCECARD_TEST_POSTGRES_DSN: postgres://dancecard_test:dancecard-test-only@127.0.0.1:5432/dancecard_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: webapp/package-lock.json
+      - run: npm ci --prefix webapp
+      - run: make quality
+
+  integration:
+    name: Integration tests (${{ matrix.server }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        server: [minimum, latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: webapp/package-lock.json
+      - run: npm ci --prefix webapp
+      - run: make dist MM_SERVICESETTINGS_ENABLEDEVELOPER=true
+      - name: Run server tests
+        env:
+          SERVER: ${{ matrix.server }}
+        run: |
+          if [ "$SERVER" = minimum ]; then
+            export MM_TEST_IMAGE="mattermost/mattermost-enterprise-edition:$(jq -r .min_server_version plugin.json)"
+          else
+            export MM_TEST_IMAGE="mattermost/mattermost-enterprise-edition:latest"
+          fi
+          docker pull "$MM_TEST_IMAGE"
+          go test ./server/...

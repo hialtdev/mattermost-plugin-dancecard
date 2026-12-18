@@ -1,0 +1,38 @@
+.Dancecard-EventForm__modal {
+    /* Keep feedback and actions visible while the form body scrolls. Match
+       DialogFrame's vertical padding, including when returning from preview. */
+    height: calc(100dvh - 2 * var(--spacing-xl));
+}
+
+.Dancecard-EventForm {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-m);
+}
+
+.Dancecard-EventForm__row {
+    display: grid;
+    gap: var(--spacing-s);
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+}
+
+.Dancecard-EventForm__label {
+    color: var(--center-channel-color);
+}
+
+.Dancecard-EventForm__footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-s);
+    width: 100%;
+}
+
+.Dancecard-EventForm__actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--spacing-s);
+}
+
+.Dancecard-EventForm__calendar { border: 0; padding: 0; margin: 0; min-width: 0; }

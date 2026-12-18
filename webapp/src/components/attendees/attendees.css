@@ -1,0 +1,33 @@
+.Dancecard-Attendees {
+    display: grid;
+    gap: var(--spacing-m);
+    color: var(--center-channel-color);
+}
+.Dancecard-Attendees__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-s);
+}
+.Dancecard-Attendees__summary {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+.Dancecard-Attendees__groups {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.Dancecard-Attendees__group {
+    margin-block-start: var(--spacing-s);
+    overflow-wrap: anywhere;
+}
+.Dancecard-Attendees__mark {
+    font-weight: var(--font-weight-semibold);
+}
+
+.Dancecard-Attendees__heading {
+    margin: 0;
+    font-size: var(--font-size-200);
+    font-weight: var(--font-weight-semibold);
+}

@@ -1,0 +1,25 @@
+.Dancecard-DialogSelect {
+    display: grid;
+    min-width: 0;
+    max-width: 100%;
+}
+.Dancecard-DialogSelect--fit {
+    width: max-content;
+}
+.Dancecard-DialogSelect__measure {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    pointer-events: none;
+    height: 0;
+    display: grid;
+    padding-inline: var(--spacing-xl);
+    font-size: var(--font-size-100);
+}
+.Dancecard-DialogSelect__option {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+}
+.Dancecard-DialogSelect > :last-child {
+    width: 100%;
+    grid-area: 1 / 1;
+}

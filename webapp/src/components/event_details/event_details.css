@@ -1,0 +1,40 @@
+.Dancecard-EventDetails {
+    display: flex;
+    flex-direction: column;
+    color: var(--center-channel-color);
+    gap: var(--spacing-m);
+}
+
+.Dancecard-EventDetails__when {
+    font-weight: var(--font-weight-semibold);
+}
+
+.Dancecard-EventDetails__zone {
+    color: rgba(var(--center-channel-color-rgb), 0.72);
+    font-weight: normal;
+}
+
+.Dancecard-EventDetails__label {
+    margin: 0 0 var(--spacing-xs);
+    color: rgba(var(--center-channel-color-rgb), 0.72);
+    font-size: var(--font-size-75);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-75);
+}
+
+.Dancecard-EventDetails__plain {
+    white-space: pre-wrap;
+}
+
+.Dancecard-EventDetails__description {
+    overflow-wrap: anywhere;
+}
+
+.Dancecard-EventDetails__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    width: 100%;
+    min-width: 0;
+    gap: var(--spacing-s);
+}

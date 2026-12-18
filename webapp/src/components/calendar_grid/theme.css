@@ -1,0 +1,64 @@
+.Dancecard-CalendarGrid {
+    color: var(--center-channel-color);
+    background: var(--center-channel-bg);
+    font-size: var(--font-size-100);
+    line-height: var(--line-height-100);
+    --fc-monarch-background: var(--center-channel-bg);
+    --fc-monarch-foreground: var(--center-channel-color);
+    --fc-monarch-primary: var(--button-bg);
+    --fc-monarch-primary-foreground: var(--button-color);
+    --fc-monarch-primary-over: var(--button-bg);
+    --fc-monarch-primary-down: var(--button-bg);
+    --fc-monarch-secondary: var(--button-bg);
+    --fc-monarch-secondary-foreground: var(--button-color);
+    --fc-monarch-secondary-over: var(--button-bg);
+    --fc-monarch-secondary-down: var(--button-bg);
+    --fc-monarch-tertiary: var(--button-bg);
+    --fc-monarch-tertiary-foreground: var(--button-color);
+    --fc-monarch-tertiary-over: var(--button-bg);
+    --fc-monarch-tertiary-down: var(--button-bg);
+    --fc-monarch-selected: var(--button-bg);
+    --fc-monarch-selected-foreground: var(--button-color);
+    --fc-monarch-selected-over: var(--button-bg);
+    --fc-monarch-selected-down: var(--button-bg);
+    --fc-monarch-outline: var(--link-color);
+    --fc-monarch-ring-color: var(--link-color);
+    --fc-monarch-event: var(--button-bg);
+    --fc-monarch-event-contrast: var(--button-color);
+    --fc-monarch-highlight: rgba(var(--center-channel-color-rgb), 0.08);
+    --fc-monarch-now: var(--error-text);
+    --fc-monarch-popover: var(--center-channel-bg);
+    --fc-monarch-popover-foreground: var(--center-channel-color);
+    --fc-monarch-faint: rgba(var(--center-channel-color-rgb), 0.04);
+    --fc-monarch-muted: rgba(var(--center-channel-color-rgb), 0.08);
+    --fc-monarch-strong: rgba(var(--center-channel-color-rgb), 0.16);
+    --fc-monarch-stronger: rgba(var(--center-channel-color-rgb), 0.24);
+    --fc-monarch-strongest: rgba(var(--center-channel-color-rgb), 0.32);
+    --fc-monarch-faint-foreground: var(--center-channel-color);
+    --fc-monarch-muted-foreground: var(--center-channel-color);
+    --fc-monarch-strong-foreground: var(--center-channel-color);
+    --fc-monarch-border: rgba(var(--center-channel-color-rgb), 0.2);
+    --fc-monarch-strong-border: rgba(var(--center-channel-color-rgb), 0.4);
+}
+
+.Dancecard-CalendarGrid .Dancecard-CalendarColor {
+    --fc-monarch-event: var(--dancecard-calendar-accent);
+    border-inline-start: 0;
+}
+
+/* Colored blocks use theme text on an opaque theme background. The wider
+   palette stripe remains distinct in both light and dark themes. */
+.Dancecard-TimeGrid .Dancecard-CalendarColor {
+    --fc-monarch-event: var(--center-channel-bg);
+    --fc-monarch-event-contrast: var(--center-channel-color);
+    border-inline-start: var(--spacing-xs) solid var(--dancecard-calendar-accent);
+}
+
+.Dancecard-CalendarGrid__source {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

@@ -1,0 +1,37 @@
+Dancecard
+Copyright 2026 hialtdev (Robert Glasser)
+
+Based on the Mattermost Plugin Starter Template, copyright Mattermost, Inc.
+https://github.com/mattermost/mattermost-plugin-starter-template
+Licensed under the Apache License, Version 2.0. Dancecard modifications are
+licensed under the same license. Original copyright notices are retained.
+
+The following retained starter-template files have been modified for Dancecard:
+.gitignore
+.golangci.yml
+AGENTS.md
+Makefile
+README.md
+build/custom.mk
+build/setup.mk
+go.mod
+plugin.json
+server/.gitignore
+server/AGENTS.md
+server/api/api.go
+server/api/api_test.go
+server/command/command.go
+server/command/command_test.go
+server/command/mocks/mock_commands.go
+server/configuration.go
+server/plugin.go
+webapp/.gitignore
+webapp/AGENTS.md
+webapp/i18n/en.json
+webapp/package-lock.json
+webapp/package.json
+webapp/src/client.ts
+webapp/src/index.tsx
+webapp/webpack.config.js
+
+Third-party calendar dependency notices: webapp/CALENDAR_NOTICES.txt.

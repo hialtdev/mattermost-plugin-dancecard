@@ -1,0 +1,63 @@
+.Dancecard-AgendaSidebar {
+    padding: var(--spacing-l);
+    color: var(--center-channel-color);
+    background: var(--center-channel-bg);
+    font-size: var(--font-size-100);
+    line-height: var(--line-height-100);
+}
+
+.Dancecard-AgendaSidebar__header {
+    margin-bottom: var(--spacing-l);
+}
+
+.Dancecard-AgendaSidebar__heading {
+    margin: 0 0 var(--spacing-xs);
+    overflow-wrap: anywhere;
+    font-size: var(--font-size-300);
+    font-weight: var(--font-weight-semibold);
+}
+
+.Dancecard-AgendaSidebar__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-s);
+    margin-top: var(--spacing-m);
+}
+
+.Dancecard-AgendaSidebar__date {
+    margin: var(--spacing-l) 0 var(--spacing-s);
+    font-size: var(--font-size-100);
+    font-weight: var(--font-weight-semibold);
+}
+
+.Dancecard-AgendaSidebar__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.Dancecard-AgendaSidebar__event {
+    padding: var(--spacing-m) 0;
+    border-bottom: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
+    overflow-wrap: anywhere;
+}
+
+.Dancecard-AgendaSidebar__eventLink {
+    color: var(--link-color);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+}
+
+.Dancecard-AgendaSidebar__eventLink:hover {
+    text-decoration: underline;
+}
+
+.Dancecard-AgendaSidebar__eventLink:focus-visible {
+    outline: 2px solid var(--link-color);
+    outline-offset: var(--spacing-xxs);
+}
+
+.Dancecard-AgendaSidebar__meta {
+    margin: var(--spacing-xs) 0;
+    color: rgba(var(--center-channel-color-rgb), 0.72);
+}

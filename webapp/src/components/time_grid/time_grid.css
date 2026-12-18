@@ -1,0 +1,36 @@
+.Dancecard-TimeGrid__picker {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: var(--spacing-s);
+    margin-bottom: var(--spacing-m);
+}
+
+.Dancecard-TimeGrid__select {
+    width: auto;
+    min-width: max-content;
+}
+
+.Dancecard-TimeGrid__label {
+    color: var(--center-channel-color);
+}
+
+.Dancecard-TimeGrid__hint {
+    font-size: var(--font-size-75);
+    margin: var(--spacing-s) 0;
+}
+
+.Dancecard-TimeGrid__eventInner {
+    display: block;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.Dancecard-TimeGrid__eventText,
+.Dancecard-TimeGrid__eventFirstLine,
+.Dancecard-TimeGrid__eventEnd {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

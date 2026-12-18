@@ -1,0 +1,15 @@
+{
+    "name": "dancecard-ui-prototype",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "check": "node --check app.mjs && node --check data.mjs && node --check model.mjs",
+        "test": "node --test --experimental-test-coverage --test-coverage-lines=80 --test-coverage-functions=80 --test-coverage-branches=80 --test-coverage-include=*.mjs --test-coverage-exclude=*.test.mjs",
+        "format:check": "prettier --check *.mjs *.html *.css *.json",
+        "format": "prettier --write *.mjs *.html *.css *.json"
+    },
+    "devDependencies": {
+        "jsdom": "26.1.0",
+        "prettier": "3.4.2"
+    }
+}

@@ -1,0 +1,38 @@
+.Dancecard-Series,
+.Dancecard-Series__scopes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-s);
+}
+
+.Dancecard-Series__scopes {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.Dancecard-Series__legend {
+    color: var(--center-channel-color);
+    font-weight: var(--font-weight-semibold);
+}
+
+.Dancecard-Series__footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-s);
+    width: 100%;
+}
+
+.Dancecard-Series__actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--spacing-s);
+}
+
+.Dancecard-Series__feedback {
+    max-height: 30vh;
+    overflow-y: auto;
+    color: var(--center-channel-color);
+    overflow-wrap: anywhere;
+}

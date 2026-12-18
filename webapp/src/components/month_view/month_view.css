@@ -1,0 +1,29 @@
+.Dancecard-MonthView__popover {
+    /* FullCalendar portals overflow to body. Its default layer (4) sits
+       behind the host RHS; keep it below Dancecard dialogs (999). */
+    --fc-popover-z: 998;
+}
+
+.Dancecard-MonthView__weekdays {
+    background: var(--center-channel-bg);
+}
+
+.Dancecard-MonthView__event {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.Dancecard-MonthView__inner {
+    display: flex;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.Dancecard-MonthView__text {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

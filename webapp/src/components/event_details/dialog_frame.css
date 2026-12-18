@@ -1,0 +1,30 @@
+.Dancecard-DialogFrame {
+    position: fixed;
+
+    /* Above the host's UI but below Compass popups (the Combobox list is a
+       body portal at 1000), so menus inside the dialog stay visible. */
+    z-index: 999;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: var(--spacing-xl) var(--spacing-m);
+    overflow-y: auto;
+
+    /* The frame is portaled outside the host's themed containers, so text
+       would otherwise get the page default instead of the theme color. */
+    color: var(--center-channel-color);
+
+    /* The host's own modal backdrop is black in every theme. */
+    background: rgba(0, 0, 0, 0.64);
+    inset: 0;
+}
+
+.Dancecard-DialogFrame__popups {
+    /* Compass scrolls the active option into view. Keep that scrolling out of
+       the Modal body, but keep every popup inside the Modal's focus boundary.
+       A viewport-sized fixed container also gives placement real screen bounds. */
+    position: fixed;
+    z-index: 1000;
+    pointer-events: none;
+    inset: 0;
+}

@@ -1,0 +1,96 @@
+.Dancecard-Reminders {
+    display: grid;
+    gap: var(--spacing-s);
+    min-width: 0;
+    margin-top: var(--spacing-m);
+}
+.Dancecard-Reminders__heading {
+    font-size: var(--font-size-200);
+    font-weight: var(--font-weight-semibold);
+    margin: 0;
+}
+.Dancecard-Reminders__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-s);
+}
+.Dancecard-Reminders__item {
+    display: grid;
+    gap: var(--spacing-xs);
+    overflow-wrap: anywhere;
+}
+.Dancecard-Reminders__list {
+    display: grid;
+    gap: var(--spacing-s);
+    padding-inline-start: var(--spacing-m);
+}
+.Dancecard-Reminders__select {
+    max-width: 100%;
+    padding: var(--spacing-xs);
+    color: var(--center-channel-color);
+    background: var(--center-channel-bg);
+    border: var(--border-width-1) solid rgba(var(--center-channel-color-rgb), 0.48);
+    border-radius: var(--radius-s);
+}
+
+.Dancecard-Reminders__controls {
+    /* Compass computes absolute popup coordinates in this portal container. */
+    position: relative;
+}
+
+.Dancecard-Reminders__audience {
+    display: grid;
+    gap: var(--spacing-s);
+    min-width: 0;
+}
+
+.Dancecard-Reminders--details {
+    margin-block-start: var(--spacing-m);
+}
+.Dancecard-Reminders__note {
+    margin: 0;
+}
+.Dancecard-Reminders__compact {
+    display: grid;
+    min-width: 0;
+    gap: var(--spacing-xs);
+}
+.Dancecard-Reminders__compact-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.Dancecard-Reminders__compact-item {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.Dancecard-Reminders__inline {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-s);
+    min-width: 0;
+}
+.Dancecard-Reminders__inline-select {
+    width: max-content;
+    max-width: 100%;
+    min-width: 0;
+}
+.Dancecard-Reminders__error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-s);
+}
+
+.Dancecard-Reminders__inline .Dancecard-Reminders__audience {
+    width: max-content;
+}
+.Dancecard-Reminders__help {
+    flex-basis: 100%;
+    margin: 0;
+}

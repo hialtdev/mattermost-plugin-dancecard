@@ -1,0 +1,16 @@
+.Dancecard-MyCalendar { color: var(--center-channel-color); background: var(--center-channel-bg); }
+.Dancecard-MyCalendar__picker { margin: var(--spacing-m); padding: var(--spacing-m); border: 1px solid rgba(var(--center-channel-color-rgb), 0.24); border-radius: var(--radius-s); }
+.Dancecard-MyCalendar__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-s); margin-bottom: var(--spacing-s); }
+
+/* Palette accents stay separate from theme text/background for contrast. */
+.Dancecard-CalendarColor { border-inline-start: var(--spacing-xxxs) solid var(--dancecard-calendar-accent); }
+.Dancecard-CalendarColor--indigo { --dancecard-calendar-accent: var(--color-indigo-100); }
+.Dancecard-CalendarColor--teal { --dancecard-calendar-accent: var(--color-teal-700); }
+.Dancecard-CalendarColor--blue { --dancecard-calendar-accent: var(--color-blue-400); }
+.Dancecard-CalendarColor--green { --dancecard-calendar-accent: var(--color-green-600); }
+.Dancecard-CalendarColor--yellow { --dancecard-calendar-accent: var(--color-yellow-700); }
+.Dancecard-CalendarColor--orange { --dancecard-calendar-accent: var(--color-orange-500); }
+.Dancecard-CalendarColor--red { --dancecard-calendar-accent: var(--color-red-400); }
+.Dancecard-CalendarColor--purple { --dancecard-calendar-accent: var(--color-purple-300); }
+.Dancecard-CalendarColor--pink { --dancecard-calendar-accent: var(--color-red-300); }
+.Dancecard-CalendarColor--gray { --dancecard-calendar-accent: var(--color-neutral-600); }

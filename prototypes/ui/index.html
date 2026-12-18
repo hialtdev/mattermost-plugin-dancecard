@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Dancecard · UI prototype</title>
+        <link rel="stylesheet" href="./styles.css" />
+    </head>
+    <body>
+        <div class="prototype-banner">
+            <span
+                ><strong>Dancecard playground</strong><span class="banner-divider">/</span>UI
+                exploration</span
+            ><span>Sample data · changes reset on reload</span>
+        </div>
+        <div class="workspace">
+            <aside class="sidebar">
+                <a class="workspace-name" href="#"
+                    ><span class="workspace-mark">h</span
+                    ><span>Hialt<span class="workspace-caption">Team workspace</span></span></a
+                >
+                <div class="sidebar-divider"></div>
+                <div class="product-brand">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="16" rx="3" />
+                        <path d="M7 3v4m10-4v4M3 11h18m-13 5h2m4 0h2" /></svg
+                    ><span>Dancecard</span><span class="product-version">prototype</span>
+                </div>
+                <div class="section-label">CHANNEL CALENDARS</div>
+                <nav id="channels" aria-label="Channel calendars"></nav>
+                <div class="sidebar-note">
+                    A shared calendar for every channel. Access follows channel permissions.
+                </div>
+                <details class="prototype-controls">
+                    <summary>Prototype controls</summary>
+                    <label><input type="checkbox" id="readonly" /> Read-only channel</label
+                    ><label><input type="checkbox" id="empty" /> Empty calendar</label
+                    ><label><input type="checkbox" id="load-error" /> Simulate load error</label
+                    ><label><input type="checkbox" id="dark" /> Dark appearance</label
+                    ><button id="reset" class="sidebar-reset">Reset sample events</button>
+                </details>
+                <div class="profile">
+                    <span class="avatar">RG</span
+                    ><span>Robert Glasser<span class="profile-caption">Viewing sample workspace</span></span>
+                </div>
+            </aside>
+            <main class="main">
+                <header class="channel-header">
+                    <span id="channel-heading"></span><span class="header-divider"></span><span>Calendar</span
+                    ><span class="channel-access" id="channel-access"></span>
+                </header>
+                <section class="calendar-page">
+                    <div class="page-heading">
+                        <div>
+                            <div class="eyebrow">YOUR TEAM, IN SYNC</div>
+                            <h1>Make room for what matters.</h1>
+                            <p id="channel-description"></p>
+                        </div>
+                        <button class="button primary" id="new-event">
+                            <span aria-hidden="true">＋</span> New event
+                        </button>
+                    </div>
+                    <div class="calendar-toolbar">
+                        <div class="date-navigation">
+                            <button class="button" id="today">Today</button>
+                            <div class="nav-pair">
+                                <button class="icon-button" id="previous" aria-label="Previous month">
+                                    ‹</button
+                                ><button class="icon-button" id="next" aria-label="Next month">›</button>
+                            </div>
+                            <h2 id="range-label"></h2>
+                        </div>
+                        <div class="view-options">
+                            <label class="timezone-control"
+                                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <path d="M3 12h18M12 3a19 19 0 0 1 0 18 19 19 0 0 1 0-18Z" /></svg
+                                ><select id="viewer-zone" aria-label="Display time zone">
+                                    <option value="America/Denver">Denver</option>
+                                    <option value="America/New_York">New York</option>
+                                    <option value="UTC">UTC</option>
+                                </select></label
+                            >
+                            <div class="view-switch" role="group" aria-label="Calendar view">
+                                <button id="month-view" aria-pressed="true">Month</button
+                                ><button id="agenda-view" aria-pressed="false">Agenda</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="calendar-content"></div>
+                    <footer class="calendar-footer">
+                        <span
+                            ><span class="legend-dot timed"></span>Timed event
+                            <span class="legend-dot all-day"></span>All-day event</span
+                        ><span id="calendar-summary" role="status"></span>
+                    </footer>
+                </section>
+            </main>
+        </div>
+        <dialog id="details-dialog" aria-labelledby="details-title"><div id="details-content"></div></dialog>
+        <dialog id="editor-dialog" aria-labelledby="editor-title">
+            <form id="event-form">
+                <div class="dialog-top">
+                    <span class="eyebrow" id="editor-heading">NEW EVENT</span
+                    ><button
+                        class="icon-button"
+                        type="button"
+                        data-close="editor-dialog"
+                        aria-label="Close event form"
+                    >
+                        ×
+                    </button>
+                </div>
+                <h2 id="editor-title">Put it on the calendar.</h2>
+                <p class="dialog-subtitle" id="editor-channel"></p>
+                <label class="field"
+                    >Event title<input
+                        id="event-title"
+                        autofocus
+                        name="title"
+                        required
+                        maxlength="200"
+                        placeholder="What’s happening?" /></label
+                ><label class="checkbox-field"
+                    ><input type="checkbox" id="event-all-day" /> All-day event</label
+                >
+                <div class="field-row">
+                    <label class="field">Starts<input type="date" id="start-date" required /></label
+                    ><label class="field time-field"
+                        >Time<input type="time" id="start-time" value="10:00" required
+                    /></label>
+                </div>
+                <div class="field-row">
+                    <label class="field"
+                        >Ends<input type="date" id="end-date" required /><span
+                            id="exclusive-hint"
+                            class="field-hint"
+                            hidden
+                            >Includes this day.</span
+                        ></label
+                    ><label class="field time-field"
+                        >Time<input type="time" id="end-time" value="11:00" required
+                    /></label>
+                </div>
+                <label class="field" id="event-zone-field"
+                    >Event time zone<select id="event-zone">
+                        <option value="America/Denver">America/Denver</option>
+                        <option value="America/New_York">America/New_York</option>
+                        <option value="UTC">UTC</option>
+                    </select></label
+                ><label class="field"
+                    >Location <span class="optional">optional</span
+                    ><input
+                        id="event-location"
+                        maxlength="200"
+                        placeholder="A room, a place, or a meeting link" /></label
+                ><label class="field"
+                    >Description <span class="optional">optional</span
+                    ><textarea
+                        id="event-description"
+                        rows="3"
+                        maxlength="4000"
+                        placeholder="Give your team a little context…"
+                    ></textarea>
+                </label>
+                <p id="form-error" class="form-error" role="alert" hidden></p>
+                <div class="dialog-actions">
+                    <button class="button" type="button" data-close="editor-dialog">Cancel</button
+                    ><button class="button primary" type="submit" id="save-event">Create event</button>
+                </div>
+            </form>
+        </dialog>
+        <div id="toast" class="toast" role="status" hidden></div>
+        <script type="module" src="./app.mjs"></script>
+    </body>
+</html>
